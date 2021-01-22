@@ -22,22 +22,20 @@ re.findall() doesn't contain group() and groups(), because it returns a list.
 2. 当正则表达式中有一个括号时，其输出的内容就是括号匹配的内容而不是整个表达式所匹配得到的结果
 3. 当正则表达式中有两个括号时，其输出的内容是一个list，其中包含两个tuple
 
-Example：
-1.
+Example 1：
     import re
      
      
     str1 = '2345  3456  4567  5678  6789'
     pattern_1 = re.compile('\w+\s+\w+') # \w 表示匹配包括下划线的任何单词字符，等价于[A-Za-z0-9_]
     print(pattern_1.findall(str1))
-Example
-2.
+Example 2：
     import re
      
     str1 = '2345  3456  4567  5678  6789'
     pattern_1 = re.compile('(\w+)\s+\w+') # \w 表示匹配包括下划线的任何单词字符，等价于[A-Za-z0-9_]
     print(pattern_1.findall(str1))
-3.
+Example 3：
     import re
      
     str1 = '2345  3456  4567  5678  6789'
