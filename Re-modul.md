@@ -30,6 +30,7 @@ Example：
     str1 = '2345  3456  4567  5678  6789'
     pattern_1 = re.compile('\w+\s+\w+') # \w 表示匹配包括下划线的任何单词字符，等价于[A-Za-z0-9_]
     print(pattern_1.findall(str1))
+Example
 2.
     import re
      
