@@ -6,7 +6,7 @@ findall(patern, string, flags=0)
 * string : 要被查找替换的原始字符串。
 * flags : 标志位，用于控制正则表达式的匹配方式，如：是否区分大小写，多行匹配等等。
 
-Example：
+Example 1：
 import re
 content = 'Hello 123456789 Word_This is just a test 666 Test'
 results = re.findall('\d+', content)    
