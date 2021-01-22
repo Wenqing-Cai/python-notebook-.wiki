@@ -6,14 +6,6 @@ findall(patern, string, flags=0)
 * string : 要被查找替换的原始字符串。
 * flags : 标志位，用于控制正则表达式的匹配方式，如：是否区分大小写，多行匹配等等。
 
-Example 1：
-import re
-content = 'Hello 123456789 Word_This is just a test 666 Test'
-results = re.findall('\d+', content)    
- 
-print(results)
-for result in results:
-    print(result)
 
 
 re.findall() doesn't contain group() and groups(), because it returns a list.
@@ -43,3 +35,12 @@ Example 3：
     pattern_1 = re.compile('((\w+)\s+\w+)') # \w 表示匹配包括下划线的任何单词字符，等价于[A-Za-z0-9_]
     print(pattern_1.findall(str1))
 
+Example 4：
+    import re
+
+
+    content = 'Hello 123456789 Word_This is just a test 666 Test'
+    results = re.findall('\d+', content)    
+    print(results)
+    for result in results:
+        print(result)
