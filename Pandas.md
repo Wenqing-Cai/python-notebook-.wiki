@@ -110,7 +110,44 @@ how是指定连接方式，这里用的inner，表示我们基于姓名索引来
 
 ![](https://mmbiz.qpic.cn/mmbiz_png/jGeK1U7D2GKLrG7gnbHtOJibu3tCqGqqhJEUAVOIMjKvwQER8gHbmMIxeDeaqzJyC6hRkiamYpNr6KZ0XUVOjelQ/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
 
-`df,dropna()`
+`df.dropna()`
 ![](https://mmbiz.qpic.cn/mmbiz_png/jGeK1U7D2GKLrG7gnbHtOJibu3tCqGqqh92VTj7ia146txbwYzUsjU1UseY6fPqv87pSuJkicYBQibwdg9bJVauTsA/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
 
 dropna函数默认删除所有出现空值的行，即只要一行中任意一个字段为空，就会被删除。我们可以设置subset参数，例如dropna(subset = ['city'])，来指定当一行中的city字段为空时，才会被删除。
+
+
+
+**去重**
+
+![](https://mmbiz.qpic.cn/mmbiz_png/jGeK1U7D2GKLrG7gnbHtOJibu3tCqGqqha2fPbGsiczmZ7QhZU4hauT8goCnzxneF1o8Jfc7VqeUiawUia7XeGXbtg/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+![](https://mmbiz.qpic.cn/mmbiz_png/jGeK1U7D2GKLrG7gnbHtOJibu3tCqGqqhybiaHuXk4QNP4YAmuM0x0iaBe07mU5AlIrVbOSljOjNoLcwUUaicGFqSQ/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+去重后的数据集一共15行。
+
+`df.drop_duplicates(subset='流量级别')`
+`df.drop_duplicates(subset=''流量级别，keep='last')`
+![](https://mmbiz.qpic.cn/mmbiz_png/jGeK1U7D2GKLrG7gnbHtOJibu3tCqGqqhrjLiaaicvthBIAYicY9gcJfWTSINsyeia2P3dK3mzFGJdGXIxfBMofRAXg/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+keep值等于last， 保留最后一行数据，不输入keep值时，系统会默认给keep赋值为first，就会保留第一行数据而删掉其他的。
+
+按条件索引/筛选
+
+df.loc[(df['访客数']>10000)&(df['流量级别']=='一级'),:]
+![](https://mmbiz.qpic.cn/mmbiz_png/jGeK1U7D2GKLrG7gnbHtOJibu3tCqGqqhK47VeYsEUgpTr46zaUTQuTKZGUiajbEf5vIibITDu4caR2EhKHUtmGCg/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+排序
+
+很多情况下，我们都需要通过排序来观察数据规律，以及快速筛选出TOP N的数据项。对于案例数据，我们怎么样按交易金额进行排序并筛选出TOP3的渠道呢？
+
+```sort_df=df.sort_values('支付金额'，ascending=False)
+sort_df
+```
+
+![](https://mmbiz.qpic.cn/mmbiz_png/jGeK1U7D2GKLrG7gnbHtOJibu3tCqGqqhPvbaMozlDX8De08lNZ1QicWXL5pVkOvWEJaASo2fnOBkbTgPrCDSHibA/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
+整个操作十分简单，sort_values函数，顾名思义是按照数值进行排序，首先要传入的参数是列参数，即我们根据哪一列的数值来进行排序，ascending参数决定了排序顺序，等于Flase则是从大到小的降序，设置为True则是升序。
+
+分组和切分
+
+
