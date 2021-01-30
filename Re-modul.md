@@ -37,10 +37,21 @@ Example 3：
 
 Example 4：
     import re
-
-
     content = 'Hello 123456789 Word_This is just a test 666 Test'
+
     results = re.findall('\d+', content)    
     print(results)
     for result in results:
         print(result)
+
+`re.research(pattern,string,flags=0)`
+
+pattern: 匹配的正则表达式
+
+string:传入的字符串
+
+flags:标志位与、用于控制正则表达式的匹配方式
+
+research 扫描整个字符串，并返回第一个成功的匹配
+
+也需要用到group()
