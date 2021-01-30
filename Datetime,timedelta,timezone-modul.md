@@ -9,6 +9,7 @@ dt=datetime(2015,12,03,15,35,0)
 
 timestamp(): datetime转换为timestamp
 >timestamp = 0 = 1970-1-1 00:00:00 UTC+0:00
+
 >timestamp = 0 = 1970-1-1 08:00:00 UTC+8:00
    
 ```
