@@ -32,22 +32,26 @@ cday=datetime.strptime('2015-6-1  18:19:59' ,'%Y,%m,%d %h:%m:%s')
 from datetime import datetime
 now=datetime.now()
 print(now.strftime('%a %b %d %H:%M'))
+```
 
 datetime加减
-
+```
 from datetime import datetime
 now=datetime.now()
 now+timedelta(hours=10)
 now+delta(days=2,hours=12)
-
+```
 本地时间转换为UTC时间
+```
 tz_utc_8=timezone(timedelta(hours=8))
 now=datetime.now()
 dt=now.replace(tzinfo=tz_utc_8)
-
+```
 时区转换
+```
 from datetime import datetime
 utc_dt=datetime.utcnow().replace(tzinfo=timezone.utc)
 print(utc_dt)
 bj_dt=utc_dt.astimezone(timezone(timedelta(hours=8)))
 print(bj_dt)
+```
